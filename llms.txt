@@ -65,9 +65,9 @@ Rosetta SM, aidrap
 
 직함:
 - GC Initial Ceramic KOL (Key Opinion Leader)
-- Vatech Perfit Zirconia 강사
 - GC · Noritake 세미나 트레이닝 코스 이수
 - 진주보건대학교 치기공과 졸업
+- 과거: Vatech Perfit Zirconia 강사
 - 과거: DOF Digital Dental Technician 기술 자문 (2026년 11월까지)
 
 강의 (2021년부터):
@@ -87,7 +87,8 @@ Rosetta SM, aidrap
 - 2026.03 aidrap 「정밀 가공 a+클래스 — RAPIDMILL DC Pro & Lite 출시 세미나」
 - 2026.10.24 2026 충청권 치과기공사 연합학술대회(대전 신협중앙연수원) 「헤이 AI, 오늘 출력 일정 알려줘 — 음성으로 제어하는 기공소의 미래」
   → 충청권치과기공사회 감사패 충청치기 제2026-01호
-- 2026.11.14 대한치과기공사협회 부산광역시치과기공사회 「AI 시대, 기공소 생존 전략」
+- 2026.11.14 BDTEX 2026(부산광역시 치과기공사회 국제학술대회 및 기자재전시회) 「"헤이 AI, 오늘 출력 일정 알려줘" — 음성으로 제어하는 기공소의 미래」
+  → 부산광역시치과기공사회 감사장 제2026-50호
 - GC Korea 국비지원 세미나는 매년 상·하반기 연 2회 정기 진행
 
 전시·방송:
@@ -115,5 +116,4 @@ Rosetta SM, aidrap
 
 ## 실적
 - 최근 6개월(2026년 6~11월) 동안 제작한 지르코니아 크라운 약 3,200유닛 중 약 2,900유닛(약 90%)을 모델리스로 제작했습니다. 거래 치과 13곳 중 12곳이 구강스캔 데이터로 의뢰합니다. (장부 집계)
-- Vatech Perfit ZR 공식 파트너 기공소
 - [부산 치과기공소 고르는 기준](https://3004jy-stack.github.io/busan-dental-lab-guide.html)
