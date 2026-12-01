@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>김관상 측정 베타</title>
+<style>
+  :root { --bg:#e4e0d7; --ink:#201c18; --sub:#64584a; --red:#96261e; --card:#f3f0ea; }
+  * { box-sizing:border-box; }
+  body { word-break:keep-all; margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif; line-height:1.6; }
+  main { max-width:520px; margin:0 auto; padding:24px 16px 48px; }
+  section[hidden] { display:none; }
+  h1 { font-family:"Noto Serif KR",serif; font-size:26px; margin:12px 0 4px; word-break:keep-all; }
+  .eyebrow { color:var(--red); font-weight:700; font-size:14px; }
+  .hero { width:100%; height:42vh; max-height:380px; object-fit:cover; object-position:50% 8%; border-radius:12px; display:block; }
+  .card { background:var(--card); border-radius:12px; padding:16px; margin:16px 0; }
+  .say { font-family:"Noto Serif KR",serif; font-size:20px; font-weight:700; }
+  ul { padding-left:20px; margin:8px 0; }
+  label { display:block; margin:12px 0 4px; font-weight:600; }
+  input[type=number], select { width:100%; font-size:16px; padding:10px; border-radius:8px; border:1px solid #bbb; background:#fff; }
+  .btn { display:block; width:100%; text-align:center; font-size:17px; font-weight:700; padding:14px; margin:12px 0 0; border:0; border-radius:999px; background:var(--ink); color:var(--bg); cursor:pointer; }
+  .btn.sub { background:transparent; color:var(--ink); border:2px solid var(--ink); }
+  .btn:disabled { opacity:.35; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:600; }
+  .check input { width:22px; height:22px; margin-top:3px; flex:none; }
+  small, .note { color:var(--sub); font-size:14px; }
+  pre { white-space:pre-wrap; font-size:11px; background:#fff; padding:8px; border-radius:8px; max-height:240px; overflow:auto; }
+  input[type=file] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <section id="s-intro">
+    <img class="hero" src="./character.jpg" alt="김관상">
+    <div class="eyebrow">김관상의 관상 · 측정 베타</div>
+    <h1>“사진 놓고 가게. 웃지 말고.”</h1>
+    <p>관상 앱을 만들기 전에, 한국 사람 얼굴 비율이 실제로 어떻게 퍼져 있는지 모으고 있습니다. 사진 한 장이면 1분이면 끝납니다.</p>
+    <button class="btn" id="btn-start">시작하기</button>
+  </section>
+
+  <section id="s-consent" hidden>
+    <h1>먼저 읽어 주세요</h1>
+    <div class="card">
+      <ul>
+        <li><b>사진은 이 휴대폰 안에서만 분석</b>합니다. 사진은 어디에도 보내거나 저장하지 않습니다.</li>
+        <li>보내는 것은 <b>얼굴 비율 숫자 약 25개</b>(예: 얼굴 길이 대비 이마 비율)와 고개 각도, 그리고 아래에서 적어 주시는 출생연도·성별(선택)뿐입니다. 이름·연락처는 받지 않습니다.</li>
+        <li>모은 숫자는 관상 앱의 "보통보다 큰 편/작은 편" 기준을 만드는 데만 씁니다.</li>
+        <li>이 숫자들은 얼굴에서 나온 정보입니다. 참여는 자유이고, 지우고 싶으면 아래 참가 번호를 알려 주시면 지웁니다.</li>
+        <li>만 14세 미만은 참여할 수 없습니다.</li>
+      </ul>
+      <small>문의: 김도형 · kimtoh@naver.com</small>
+    </div>
+    <label class="check"><input type="checkbox" id="chk-consent"> 위 내용을 읽었고, 측정 숫자를 보내는 데 동의합니다. (만 14세 이상)</label>
+    <button class="btn" id="btn-consent" disabled>동의하고 계속</button>
+  </section>
+
+  <section id="s-info" hidden>
+    <h1>선택 항목</h1>
+    <p class="note">나이·성별에 따라 얼굴 비율이 달라서, 적어 주시면 기준을 더 정확히 나눌 수 있습니다. 비워 두셔도 됩니다.</p>
+    <label for="in-year">출생연도</label>
+    <input type="number" id="in-year" inputmode="numeric" min="1930" max="2012" placeholder="예: 1985">
+    <label for="in-sex">성별</label>
+    <select id="in-sex"><option value="">말하지 않음</option><option value="F">여성</option><option value="M">남성</option></select>
+    <button class="btn" id="btn-info">다음</button>
+  </section>
+
+  <section id="s-photo" hidden>
+    <h1>정면 사진 한 장</h1>
+    <div class="card">
+      <ul>
+        <li>정면을 보고, 고개는 똑바로</li>
+        <li><b>무표정</b> (웃지 않기), 눈은 평소처럼 뜨기</li>
+        <li><b>안경 벗기</b>, <b>앞머리 넘겨서 이마 보이게</b></li>
+        <li>밝은 곳에서, 얼굴에 그림자 없이</li>
+      </ul>
+    </div>
+    <label class="btn" for="in-camera">카메라로 찍기</label>
+    <input type="file" id="in-camera" accept="image/*" capture="user">
+    <label class="btn sub" for="in-gallery">사진첩에서 고르기</label>
+    <input type="file" id="in-gallery" accept="image/*">
+  </section>
+
+  <section id="s-wait" hidden>
+    <h1>흐음…</h1>
+    <p class="say">이마부터 보세. 코가… 그렇군.</p>
+    <p class="note">휴대폰 안에서 측정하고 있습니다. 처음 한 번은 10초쯤 걸릴 수 있습니다.</p>
+  </section>
+
+  <section id="s-fail" hidden>
+    <h1>다시 한 장</h1>
+    <div class="card"><p class="say" id="fail-line"></p></div>
+    <button class="btn" data-retry>다시 찍기</button>
+  </section>
+
+  <section id="s-done" hidden>
+    <h1>됐네. 고맙네.</h1>
+    <p id="done-note"></p>
+    <p class="note">참가 번호는 아래 숫자 묶음의 <b>pid</b> 값입니다. 지우고 싶을 때 이 번호를 알려 주세요.</p>
+    <details><summary>보낸 숫자 보기</summary><pre id="sent-json"></pre></details>
+    <button class="btn sub" data-retry>한 장 더 찍기</button>
+  </section>
+</main>
+<script src="./config.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
