@@ -1,7 +1,7 @@
 // 김관상 베타 — 홈 화면 앱용 서비스워커
 // 화면(html)은 늘 새로 받고(안 되면 저장본), 그림·모델·스크립트는 한 번 받으면 저장해 두고 씀.
 // 얼굴·손 사진은 여기 거치지 않음(폰 안에서만 처리, 저장 안 함).
-const CACHE = 'gs-beta-3';
+const CACHE = 'gs-beta-4';
 
 self.addEventListener('install', () => self.skipWaiting());
 
